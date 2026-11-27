@@ -9,8 +9,8 @@ You need Python 3.11 or newer and an OpenAI API key with access to the Responses
 On macOS or Linux, open a terminal and run:
 
 ```sh
-git clone https://github.com/appdess/dissecting-ai-agent.git
-cd dissecting-ai-agent/01-building-the-agent-loop
+git clone https://github.com/appdess/dissecting-ai-agents.git
+cd dissecting-ai-agents/01-building-the-agent-loop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

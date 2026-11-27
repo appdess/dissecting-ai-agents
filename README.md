@@ -1,6 +1,6 @@
-# Dissecting AI Agent
+# Dissecting AI Agents
 
-A series of short, runnable Python workshops about how coding agents work.
+A series of short, runnable Python workshops about how coding agents work. The series blog is [AGIpilled](http://agipilled.blog/).
 
 ## [01 · Building the Agent Loop](01-building-the-agent-loop/)
 
