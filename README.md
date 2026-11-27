@@ -4,7 +4,7 @@ Short Python workshops on how coding agents work, with videos and diagrams on [A
 
 ## 01 · Building the Agent Loop
 
-Ask DessChat how to list files and it can suggest `ls`. Ask which files are in your folder and it has no way to look. Give the same model a Bash tool and watch one command go all the way around. The model asks for `ls -a`, Python runs it, and the three filenames come back in the next model request.
+In this workshop, we turn a Python chatbot into an agent with Bash as its first tool. The model requests a command, and our Python loop runs it and sends the result back.
 
 [Watch the 5:37 video](https://agipilled.blog/which-files#watch) · [Explore the diagram](https://agipilled.blog/which-files#tool-call) · [Follow the workshop step by step](01-building-the-agent-loop/README.md)
 
