@@ -2,6 +2,8 @@
 
 [**DessChat.py**](DessChat.py) sends a question to a model and prints its reply. [**DessCode.py**](DessCode.py) gives the same model one more option. It can ask for a Bash command. Python runs the command, adds the result to the conversation and asks the model again.
 
+[Watch the episode (5:37)](https://agipilled.blog/which-files#watch) · [Explore the agent-loop diagram](https://agipilled.blog/which-files#tool-call)
+
 ## Run DessChat
 
 You need Python 3.11 or newer and an OpenAI API key with access to the Responses API. Each question makes a billed API request. DessCode can make up to five model requests per question. The filmed model is `gpt-6.2-sol`. If your API project uses another model, set `OPENAI_MODEL` to its model ID in your terminal. Choose one that supports function calling.
