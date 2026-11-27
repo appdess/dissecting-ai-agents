@@ -1,0 +1,20 @@
+name: Episode 01
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: 01-building-the-agent-loop
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - run: docker compose up -d --wait
+      - run: .venv/bin/python ../.github/check_episode.py
+      - if: always()
+        run: docker compose down

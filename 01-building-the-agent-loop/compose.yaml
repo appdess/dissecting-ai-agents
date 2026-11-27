@@ -1,0 +1,23 @@
+services:
+  workshop:
+    image: debian:bookworm-slim
+    working_dir: /workshop
+    user: "65534:65534"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 48
+    mem_limit: 96m
+    cpus: 0.5
+    tmpfs:
+      - /workshop:rw,noexec,nosuid,nodev,size=8m,uid=65534,gid=65534,mode=0700
+    volumes:
+      - ./demo_project:/examples:ro
+      - ./run-workshop-command:/run-workshop-command:ro
+    command: ["sh", "-ec", "cp /examples/* . && exec sleep infinity"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/workshop/workshop.txt"]
+      interval: 1s
+      timeout: 2s
+      retries: 15

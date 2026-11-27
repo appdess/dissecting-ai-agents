@@ -1,0 +1,4 @@
+#!/bin/bash
+# Limit the time and output of each request inside the disposable workshop.
+set -o pipefail
+timeout --kill-after=1 10 bash -c "$1" 2>&1 | head -c 8192
