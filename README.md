@@ -20,10 +20,21 @@ cd dissecting-ai-agents/01-building-the-agent-loop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+Create a file named `.env` in `01-building-the-agent-loop`, beside `DessChat.py` and `DessCode.py`. Replace `your-key-here` with your OpenAI API key and save the file.
+
+```dotenv
+OPENAI_API_KEY=your-key-here
+```
+
+Start the agent from the same directory.
+
+```sh
 docker compose up -d --wait
 python DessCode.py
 ```
 
-At the hidden prompt, enter your API key. At `You>`, ask **“Which files are in this folder?”** Watch the `Bash>` command and its output before DessCode answers. Then try **“Save the filenames in alphabetical order to sorted-files.txt.”**
+At `You>`, ask **“Which files are in this folder?”** Watch the `Bash>` command and its output before DessCode answers. Then try **“Save the filenames in alphabetical order to sorted-files.txt.”**
 
 Press Enter on an empty line to leave DessCode. Run `docker compose down` to clear the workshop. The [episode guide](01-building-the-agent-loop/README.md) also covers Windows, choosing a model, and running the chatbot first.

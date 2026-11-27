@@ -2,11 +2,11 @@
 
 [**DessChat.py**](DessChat.py) sends a question to a model and prints its reply. [**DessCode.py**](DessCode.py) gives the same model one more option. It can ask for a Bash command. Python runs the command, adds the result to the conversation and asks the model again.
 
-[Watch the episode (5:37)](https://agipilled.blog/which-files#watch) · [Explore the agent-loop diagram](https://agipilled.blog/which-files#tool-call)
+[Read the episode on AGIpilled](https://agipilled.blog/which-files) · [Watch the video (5:37)](https://agipilled.blog/which-files#watch) · [Explore the agent-loop diagram](https://agipilled.blog/which-files#tool-call)
 
 ## Run DessChat
 
-You need Python 3.11 or newer and an OpenAI API key with access to the Responses API. Each question makes a billed API request. DessCode can make up to five model requests per question. The filmed model is `gpt-6.2-sol`. If your API project uses another model, set `OPENAI_MODEL` to its model ID in your terminal. Choose one that supports function calling.
+You need Python 3.11 or newer and an OpenAI API key with access to the Responses API. Each question makes a billed API request. DessCode can make up to five model requests per question. The filmed model is `gpt-6.2-sol`. If your API project uses another model, set `OPENAI_MODEL` to its model ID in your terminal or in the workshop’s `.env` file. Choose one that supports function calling.
 
 On macOS or Linux, open a terminal and run:
 
@@ -16,12 +16,23 @@ cd dissecting-ai-agents/01-building-the-agent-loop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python DessChat.py
 ```
 
 On Windows, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell for the two environment steps.
 
-Paste your API key at the hidden prompt. Both scripts also accept an existing `OPENAI_API_KEY` environment variable. At `You>`, ask each question in turn:
+Create a file named `.env` in `01-building-the-agent-loop`, beside `DessChat.py` and `DessCode.py`. Replace `your-key-here` with your OpenAI API key and save the file.
+
+```dotenv
+OPENAI_API_KEY=your-key-here
+```
+
+Git ignores this file. Both scripts read it at startup. An API key already exported in your terminal takes precedence.
+
+```sh
+python DessChat.py
+```
+
+If you skip the file and haven’t exported a key, the script asks for it in Terminal when it starts. At `You>`, try these questions:
 
 ```text
 How do I list files on a Mac?

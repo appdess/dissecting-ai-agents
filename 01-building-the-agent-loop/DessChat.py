@@ -1,8 +1,11 @@
 import os
 from getpass import getpass
+from pathlib import Path
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
+load_dotenv(Path(__file__).with_name(".env"), interpolate=False)
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY") or getpass("OpenAI API key: "))
 history = []
 

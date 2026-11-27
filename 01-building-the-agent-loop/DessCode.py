@@ -4,6 +4,7 @@ import subprocess
 from getpass import getpass
 from pathlib import Path
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
 # We send Bash's name, description, and expected input in tools=[BASH].
@@ -63,6 +64,7 @@ def ask(client, history):
 
 
 if __name__ == "__main__":
+    load_dotenv(Path(__file__).with_name(".env"), interpolate=False)
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY") or getpass("OpenAI API key: "))
     history = []
     while question := input("You> ").strip():
